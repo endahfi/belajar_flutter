@@ -1,10 +1,8 @@
+import 'package:belajar_flutter/meet_enam/main_page.dart';
 import 'package:belajar_flutter/meet_lima/detail_page.dart';
 import 'package:belajar_flutter/meet_lima/tambah_page.dart';
 import 'package:flutter/material.dart';
 
-// HALAMAN 1: DAFTAR
-
-/// Halaman utama: menampilkan daftar catatan.
 class DaftarPage extends StatefulWidget {
   const DaftarPage({super.key});
 
@@ -13,13 +11,13 @@ class DaftarPage extends StatefulWidget {
 }
 
 class _DaftarPageState extends State<DaftarPage> {
-  // data utama disimpan di sini sebagai state (List of Map)
   final List<Map<String, String>> _data = [
-    {'judul': 'Belajar Dart', 'isi': 'Variabel, fungsi, dan class.'},
-    {'judul': 'Belajar Flutter', 'isi': 'Widget, layout, dan navigasi.'},
+    {'judul': 'Belajar Dart', 'isi': 'Variabel, fungsi dan class.'},
+    {'judul': 'Belajar Flutter', 'isi': 'Widget, navigasi, dan  layout.'},
+    {'judul': 'Kajian Sabtu', 'isi': 'Belajar Sabar.'},
   ];
 
-  // membuka halaman Tambah dan menunggu hasilnya
+   // membuka halaman Tambah dan menunggu hasilnya
   Future<void> _bukaTambah() async {
     final hasil = await Navigator.push<Map<String, String>>(
       context,
@@ -46,15 +44,36 @@ class _DaftarPageState extends State<DaftarPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Catatan Saya')),
+
       floatingActionButton: FloatingActionButton(
         onPressed: _bukaTambah,
-        child: const Icon(Icons.add),
+        child: Icon(Icons.add),
       ),
+
       body: ListView.builder(
         padding: const EdgeInsets.all(8),
-        itemCount: _data.length,
+        itemCount: _data.length + 1, // +1 untuk item menu khusus
         itemBuilder: (context, index) {
-          final c = _data[index];
+          if (index == 0) {
+            return Card(
+              color: Colors.green.shade50,
+              child: ListTile(
+                leading: const Icon(Icons.dashboard),
+                title: const Text('Klub Buku App'),
+                subtitle: const Text('Buka ke (Pertemuan 6)'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const MainPage()),
+                  );
+                },
+              ),
+            );
+          }
+
+          // item berikutnya: catatan, indeks digeser satu
+          final c = _data[index - 1];
           return ListTile(
             leading: const Icon(Icons.note),
             title: Text(c['judul'] ?? ''),
@@ -68,6 +87,26 @@ class _DaftarPageState extends State<DaftarPage> {
           );
         },
       ),
+
+      // VERSI SEBELUMNYA SEPERTI INI
+      // body: ListView.builder(
+      //   padding: EdgeInsets.all(8),
+      //   itemCount: _data.length,
+      //   itemBuilder: (context, index) {
+      //     final c = _data[index];
+      //     return ListTile(
+      //       leading: Icon(Icons.note),
+      //       title: Text(c['judul'] ?? ''),
+      //       subtitle: Text(
+      //         c['isi'] ?? '',
+      //         maxLines: 1,
+      //         overflow: TextOverflow.ellipsis,
+      //       ),
+      //       trailing: Icon(Icons.chevron_right),
+      //       onTap: () => _bukaDetail(c),
+      //     );
+      //   },
+      // ),
     );
   }
 }

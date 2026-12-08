@@ -23,12 +23,14 @@ class _TambahPageState extends State<TambahPage> {
     super.dispose();
   }
 
-  /// Mengirim catatan kembali ke halaman Daftar lewat pop.
+  /// Mengirim catatan kembali ke halaman Daftar melalui navigator pop.
   void _simpan() {
     final judul = _judul.text.trim();
     if (judul.isEmpty) return;
     Navigator.pop(context, {'judul': judul, 'isi': _isi.text.trim()});
   }
+
+  
 
   @override
   Widget build(BuildContext context) {
@@ -41,30 +43,29 @@ class _TambahPageState extends State<TambahPage> {
           children: [
             TextField(
               controller: _judul,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Judul',
-                hintText: 'Tulis judul catatan',
+                hintText: 'Tulis Judul Catatan',
                 border: OutlineInputBorder(),
                 prefixIcon: Icon(Icons.title),
               ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             TextField(
               controller: _isi,
               maxLines: 4,
-              decoration: const InputDecoration(
-                labelText: 'Isi catatan',
+              decoration: InputDecoration(
+              labelText: 'Isi Catatan',
+                hintText: 'Tulis Isi Catatan',
                 border: OutlineInputBorder(),
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: _simpan,
-                child: const Text('Simpan'),
-              ),
-            ),
+                onPressed: _simpan, child: Text('Simpan')),
+            )
           ],
         ),
       ),
